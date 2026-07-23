@@ -1,0 +1,77 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local TitleLabel = Instance.new("TextLabel")
+local SpeedBtn = Instance.new("TextButton")
+local LoopBtn = Instance.new("TextButton")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.35, 0, 0.35, 0)
+MainFrame.Size = UDim2.new(0, 220, 0, 170)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+TitleLabel.Parent = MainFrame
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Size = UDim2.new(1, 0, 0.25, 0)
+TitleLabel.Font = Enum.Font.SourceSansBold
+TitleLabel.Text = "Farm & Speed Menu"
+TitleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleLabel.TextSize = 18
+
+SpeedBtn.Parent = MainFrame
+SpeedBtn.BackgroundColor3 = Color3.fromRGB(50, 120, 200)
+SpeedBtn.BorderSizePixel = 0
+SpeedBtn.Position = UDim2.new(0.1, 0, 0.3, 0)
+SpeedBtn.Size = UDim2.new(0.8, 0, 0.28, 0)
+SpeedBtn.Font = Enum.Font.SourceSansBold
+SpeedBtn.Text = "Speed: 100"
+SpeedBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedBtn.TextSize = 16
+
+LoopBtn.Parent = MainFrame
+LoopBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+LoopBtn.BorderSizePixel = 0
+LoopBtn.Position = UDim2.new(0.1, 0, 0.65, 0)
+LoopBtn.Size = UDim2.new(0.8, 0, 0.28, 0)
+LoopBtn.Font = Enum.Font.SourceSansBold
+LoopBtn.Text = "Auto Loop: OFF"
+LoopBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+LoopBtn.TextSize = 16
+
+SpeedBtn.MouseButton1Click:Connect(function()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+        player.Character.Humanoid.WalkSpeed = 100
+    end
+end)
+
+local looping = false
+local targetPosition = Vector3.new(161.625, 13.267, 408.404)
+
+LoopBtn.MouseButton1Click:Connect(function()
+    looping = not looping
+    if looping then
+        LoopBtn.Text = "Auto Loop: ON"
+        LoopBtn.BackgroundColor3 = Color3.fromRGB(50, 180, 50)
+    else
+        LoopBtn.Text = "Auto Loop: OFF"
+        LoopBtn.BackgroundColor3 = Color3.fromRGB(180, 50, 50)
+    end
+end)
+
+task.spawn(function()
+    while true do
+        task.wait(0.5)
+        if looping then
+            local player = game.Players.LocalPlayer
+            if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                player.Character.HumanoidRootPart.CFrame = CFrame.new(targetPosition)
+            end
+        end
+    end
+end)
